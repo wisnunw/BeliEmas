@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Jual Beli Emas Profesional - Wisnu</title>
+    <!-- Google Fonts: Plus Jakarta Sans untuk kesan modern & profesional -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #0a0e17;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --gold-light: #fef08a;
+            --gold-primary: #d4af37;
+            --gold-dark: #996515;
+            --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            background-image: 
+                radial-gradient(circle at 50% 10%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 10% 90%, rgba(153, 101, 21, 0.1) 0%, transparent 40%),
+                linear-gradient(135deg, #05070a 0%, #111827 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Efek Kelap-Kelip / Partikel Emas Halus */
+        .twinkle-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: 1;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(254, 240, 138, 0.8) 1.5px, transparent 2px),
+                radial-gradient(circle at 80% 30%, rgba(212, 175, 55, 0.9) 2px, transparent 3px),
+                radial-gradient(circle at 40% 70%, rgba(255, 255, 255, 0.7) 1px, transparent 2px),
+                radial-gradient(circle at 90% 80%, rgba(254, 240, 138, 0.6) 2px, transparent 3px);
+            background-size: 180px 180px;
+            animation: twinkle 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.4; transform: scale(0.98); }
+            100% { opacity: 1; transform: scale(1.02); }
+        }
+
+        /* Kontainer Utama / Kartu Landing Page */
+        .main-wrapper {
+            width: 100%;
+            max-width: 540px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 24px;
+            padding: 35px 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(212, 175, 55, 0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header / Brand Section */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .brand-header .badge-top {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .brand-header h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .brand-header h1 span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        /* Services List */
+        .services-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            background: rgba(212, 175, 55, 0.06);
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: translateX(4px);
+        }
+
+        .service-card i {
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+            background: rgba(212, 175, 55, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .service-card span {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* Benefits Grid Box */
+        .benefits-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(15, 23, 42, 0.6) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .benefits-box h3 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold-light);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .benefit-item i {
+            color: #34d399; /* Hijau modern */
+            font-size: 0.9rem;
+        }
+
+        /* WhatsApp CTA Button */
+        .cta-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: var(--gold-gradient);
+            color: #0f172a;
+            text-decoration: none;
+            padding: 16px 24px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(212, 175, 55, 0.6);
+        }
+
+        .cta-button i {
+            font-size: 1.4rem;
+            color: #065f46;
+        }
+
+        .cta-text {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            line-height: 1.2;
+        }
+
+        .cta-text small {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #475569;
+        }
+
+        .cta-text span {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        /* Footer info / COD */
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .footer-note i {
+            color: var(--gold-primary);
+        }
+
+        /* Responsif untuk Mobile */
+        @media (max-width: 480px) {
+            .main-wrapper {
+                padding: 25px 20px;
+                border-radius: 16px;
+            }
+            .brand-header h1 {
+                font-size: 1.7rem;
+            }
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Efek Partikel Latar Belakang -->
+<div class="twinkle-bg"></div>
+
+<div class="main-wrapper">
+    
+    <!-- Header Brand -->
+    <div class="brand-header">
+        <div class="badge-top"><i class="fa-solid fa-shield-halved"></i> WNWGOLD </div>
+        <h1><span>BELI EMAS</span></h1>
+    </div>
+
+    <!-- Layanan Emas -->
+    <div class="section-title">Kategori Emas Yang Diterima :</div>
+    <div class="services-container">
+        <div class="service-card">
+            <i class="fa-solid fa-ring"></i>
+            <span>Perhiasan tanpa surat </span>
+        </div>
+        <div class="service-card">
+            <i class="fa-solid fa-gem"></i>
+            <span>Perhiasan lengkap bersurat</span>
+        </div>
+        <div class="service-card">
+            <i class="fa-solid fa-link-slash"></i>
+            <span>Perhiasan rusak, putus, atau patah</span>
+        </div>
+        <div class="service-card">
+            <i class="fa-solid fa-cubes"></i>
+            <span>Emas batangan (Antam / Logam Mulia)</span>
+        </div>
+        <div class="service-card">
+            <i class="fa-solid fa-earth-asia"></i>
+            <span>Emas luar daerah / luar negeri</span>
+        </div>
+    </div>
+
+    <!-- Keuntungan Box -->
+    <div class="benefits-box">
+        <h3><i class="fa-solid fa-star"></i> Keuntungan Bertransaksi</h3>
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <i class="fa-solid fa-circle-check"></i> Cek Emas Gratis
+            </div>
+            <div class="benefit-item">
+                <i class="fa-solid fa-circle-check"></i> Harga Ikuti Pasar
+            </div>
+            <div class="benefit-item">
+                <i class="fa-solid fa-circle-check"></i> Bisa COD / Ke Rumah
+            </div>
+            <div class="benefit-item">
+                <i class="fa-solid fa-circle-check"></i> Proses Cepat & Aman
+            </div>
+        </div>
+    </div>
+
+    <!-- Tombol WhatsApp Kontak -->
+    <a href="https://wa.me/6281542633806?text=Halo%20Wisnu,%20saya%20mau%20tanya%20harga%20jual%20emas." class="cta-button" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+        <div class="cta-text">
+            <small>Hubungi Wisnu Sekarang</small>
+            <span>0815-4263-3806</span>
+        </div>
+    </a>
+
+    <!-- Catatan Kaki / Layanan COD -->
+    <div class="footer-note">
+        <i class="fa-solid fa-house-chimney-user"></i>
+        <span>Melayani Layanan Datang ke Rumah (COD) Area Sekitar</span>
+    </div>
+
+</div>
+
+</body>
+</html>
